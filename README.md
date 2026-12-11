@@ -268,27 +268,30 @@ You can also drag the `dist` folder into Netlify Drop.
 
 ### GitHub Pages
 
-The app uses no client-side router, so no redirect rules are needed.
+This repository includes an automated Pages deployment at
+[`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml). Every
+push to `main` builds the site with the correct repository base path and deploys it
+to **https://apache2op.github.io/bday-3d-gallery/**.
 
-For a **project site** (`https://username.github.io/repo-name/`), set the Vite
-base path. Either edit `vite.config.ts`:
+The workflow:
 
-```ts
-base: "/repo-name/",
-```
+1. Installs with `npm ci`.
+2. Uses `actions/configure-pages` to discover the Pages base path.
+3. Runs `npm run build -- --base="<repository path>/"`.
+4. Uploads `dist` as the Pages artifact and deploys with `actions/deploy-pages`.
 
-or pass it at build time:
+For a manual project-site build, use:
 
 ```bash
-npm run build -- --base=/repo-name/
+npm run build -- --base=/bday-3d-gallery/
 ```
 
-Then publish the `dist` folder with GitHub Pages (for example via
-`actions/deploy-pages` or `gh-pages`). For a user/org site
-(`username.github.io`), leave base as `/`.
+For a user/org site or custom domain, use `--base=/`. For a renamed repository,
+the workflow automatically picks up the new path.
 
 All content asset references go through `src/utils/assets.ts`, which respects
-Vite's `BASE_URL`, so photos and videos keep working under a subpath.
+Vite's `BASE_URL`, so photos and videos keep working under the `/bday-3d-gallery/`
+subpath.
 
 ---
 
