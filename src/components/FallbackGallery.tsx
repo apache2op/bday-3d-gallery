@@ -5,7 +5,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import { museumContent } from "../content";
+import { creator, museumContent } from "../content";
 import type { AmbientAudioControls } from "../hooks/useAmbientAudio";
 import { usePrefersReducedMotion } from "../hooks/useMediaQuery";
 import { assetUrl, padNumber } from "../utils/assets";
@@ -321,6 +321,15 @@ export function FallbackGallery({ audio, reason }: FallbackGalleryProps) {
           hold.
         </p>
         <span>Happy 20th, my love.</span>
+        <a
+          className="fallback-credit"
+          href={creator.github}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          © {creator.year} {creator.name} · github.com/{creator.handle}
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
       </footer>
 
       {lightboxIndex !== null ? (

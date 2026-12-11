@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import gsap from "gsap";
-import { museumContent } from "../content";
+import { creator, museumContent } from "../content";
 import { assetUrl } from "../utils/assets";
 import { useBodyScrollLock, useFocusTrap } from "../hooks/useFocusTrap";
 import { usePrefersReducedMotion } from "../hooks/useMediaQuery";
@@ -199,10 +199,21 @@ export function FinalReveal({ onReplay, onClose }: FinalRevealProps) {
               ↺
             </span>
           </button>
-          <p>
-            {museumContent.birthdayName}, every year with you is my favorite year
-            so far.
-          </p>
+          <div className="reveal-footer__note">
+            <p>
+              {museumContent.birthdayName}, every year with you is my favorite year
+              so far.
+            </p>
+            <a
+              className="reveal-credit"
+              href={creator.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              © {creator.year} {creator.name} · github.com/{creator.handle}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </footer>
       </div>
     </div>,

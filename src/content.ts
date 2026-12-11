@@ -364,3 +364,11 @@ Forever yours,
 export function previewSource(memory: Memory): string {
   return memory.type === "image" ? memory.src : memory.poster ?? memory.src;
 }
+
+/** Attribution for the site itself. */
+export const creator = {
+  name: "Ayush Das",
+  github: "https://github.com/apache2op",
+  handle: "apache2op",
+  year: 2026,
+} as const;

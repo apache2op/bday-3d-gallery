@@ -1,7 +1,11 @@
 # Museum assets
 
+Copyright (c) 2026 Ayush Das · https://github.com/apache2op
+
 Everything here is a placeholder and can be replaced with your own files.
 Content references live in **`src/content.ts`**; this folder just holds the files.
+Original generated placeholder artwork and audio may not be reused without
+permission. The third-party CC0 sample video and fonts retain their own terms.
 
 ## Folder map
 

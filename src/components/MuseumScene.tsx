@@ -31,6 +31,8 @@ interface MuseumSceneProps {
   activeIndex: number;
   candlesOut: boolean;
   onOpenMemory: (index: number) => void;
+  /** Stop rendering the canvas while a full-screen DOM layer covers it. */
+  paused?: boolean;
 }
 
 interface SceneResources {
@@ -721,7 +723,7 @@ function SceneContents({ activeIndex, candlesOut, onOpenMemory }: MuseumScenePro
     return () => disposeSceneResources(resources);
   }, [resources]);
 
-  const dustCount = typeof window !== "undefined" && window.innerWidth < 760 ? 150 : 280;
+  const dustCount = typeof window !== "undefined" && window.innerWidth < 760 ? 110 : 260;
 
   return (
     <>
@@ -763,11 +765,24 @@ function SceneContents({ activeIndex, candlesOut, onOpenMemory }: MuseumScenePro
  * The full 3D museum. The DOM caption, lightbox and finale controls live
  * outside the canvas so all text remains accessible and selectable.
  */
-export function MuseumScene({ activeIndex, candlesOut, onOpenMemory }: MuseumSceneProps) {
+export function MuseumScene({
+  activeIndex,
+  candlesOut,
+  onOpenMemory,
+  paused = false,
+}: MuseumSceneProps) {
+  // Phones don't need a 2x backbuffer for this soft, atmospheric scene. This
+  // cuts the fragment workload substantially while staying visually crisp.
+  const isMobile =
+    typeof window !== "undefined" &&
+    (window.innerWidth <= 820 || window.matchMedia("(pointer: coarse)").matches);
+  const dprCap = isMobile ? 1.6 : 2;
+
   return (
     <div className="museum-canvas-wrap" aria-hidden="true">
       <Canvas
-        dpr={[1, 2]}
+        dpr={[1, dprCap]}
+        frameloop={paused ? "never" : "always"}
         camera={{ position: [1.2, 1.75, 5.2], fov: 43, near: 0.1, far: 150 }}
         gl={{
           antialias: true,

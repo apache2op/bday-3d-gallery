@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { museumContent, previewSource } from "../content";
+import { creator, museumContent, previewSource } from "../content";
 import { assetUrl } from "../utils/assets";
 import { usePrefersReducedMotion } from "../hooks/useMediaQuery";
 import {
@@ -184,9 +184,15 @@ export function IntroOverlay({ onEnter }: IntroOverlayProps) {
 
       <footer className="intro__footer">
         <span>For the girl who makes ordinary days feel like occasions</span>
-        <span className="intro__footer-love">
-          <HeartIcon aria-hidden="true" /> Made only for you
-        </span>
+        <a
+          className="intro__footer-love intro-credit"
+          href={creator.github}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <HeartIcon aria-hidden="true" /> © {creator.year} {creator.name} · GitHub
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
       </footer>
     </main>
   );

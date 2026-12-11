@@ -463,7 +463,7 @@
 
 .intro-frame figcaption {
   padding: 10px 4px 3px;
-  color: #825b64;
+  color: #714b54;
   font-family: var(--font-serif);
   font-size: 0.84rem;
   font-style: italic;
@@ -572,7 +572,7 @@
   gap: 22px;
   padding-top: 17px;
   border-top: 1px solid rgba(233, 180, 191, 0.14);
-  color: rgba(246, 218, 216, 0.4);
+  color: rgba(248, 225, 222, 0.65);
   font-family: var(--font-serif);
   font-size: 0.85rem;
   font-style: italic;
@@ -583,12 +583,21 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: rgba(238, 175, 188, 0.66);
+  color: #e8b5c0;
   font-family: var(--font-sans);
-  font-size: 0.57rem;
+  font-size: 0.6rem;
   font-style: normal;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.intro-credit:hover {
+  color: #f7d5dc;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .intro__footer-love svg {

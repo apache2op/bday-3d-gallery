@@ -2085,12 +2085,37 @@
   border-top: 1px solid rgba(146, 88, 102, 0.2);
 }
 
+.reveal-footer__note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+}
+
 .reveal-footer p {
   color: #9a7a80;
   font-family: var(--font-serif);
   font-size: 0.96rem;
   font-style: italic;
   text-align: right;
+}
+
+.reveal-credit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  color: #6d4b54;
+  font-family: var(--font-sans);
+  font-size: 0.61rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.reveal-credit:hover {
+  color: #40282f;
 }
 
 .replay-button {
@@ -2537,9 +2562,17 @@
     padding-top: 21px;
   }
 
+  .reveal-footer__note {
+    align-items: flex-start;
+  }
+
   .reveal-footer p {
     font-size: 0.86rem;
     text-align: left;
+  }
+
+  .reveal-credit {
+    font-size: 0.62rem;
   }
 
   .reveal-number {
@@ -2644,5 +2677,247 @@
 
   .wish-status {
     min-height: 1.4em;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Small-daylight optimisation: landscape phones
+   ────────────────────────────────────────────────────────────────────────── */
+
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 950px) {
+  .intro {
+    padding: max(10px, env(safe-area-inset-top)) 20px max(10px, env(safe-area-inset-bottom));
+  }
+
+  .intro::after {
+    inset: 7px;
+  }
+
+  .intro__topline {
+    display: none;
+  }
+
+  .intro__inner {
+    display: flex;
+    min-height: 0;
+    padding: 0;
+    align-items: center;
+  }
+
+  .intro-copy {
+    width: min(100%, 650px);
+  }
+
+  .intro-title {
+    margin: 8px 0 10px;
+    font-size: clamp(2.45rem, 6.5vw, 3.5rem);
+    line-height: 0.9;
+  }
+
+  .intro-copy__kicker {
+    font-size: 0.5rem;
+  }
+
+  .intro-subtitle {
+    max-width: 58ch;
+    font-size: 0.98rem;
+    line-height: 1.35;
+  }
+
+  .intro-copy__ornament,
+  .intro__footer {
+    display: none;
+  }
+
+  .enter-button {
+    min-height: 46px;
+    margin-top: 10px;
+  }
+
+  .intro-sound-note {
+    margin-top: 7px;
+    font-size: 0.55rem;
+  }
+
+  .intro__blossom {
+    opacity: 0.11;
+  }
+
+  .museum-hud {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 10px;
+    padding:
+      max(6px, env(safe-area-inset-top))
+      14px
+      11px;
+  }
+
+  .museum-hud__brand-copy {
+    display: none;
+  }
+
+  .museum-hud__crest {
+    width: 29px;
+    height: 29px;
+  }
+
+  .museum-progress__label-row {
+    margin-bottom: 5px;
+    font-size: 0.44rem;
+  }
+
+  .museum-progress__percentage {
+    display: none;
+  }
+
+  .gallery-hint {
+    display: none;
+  }
+
+  .gallery-caption-layer,
+  .finale-caption-layer {
+    right: auto;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: 10px;
+    width: clamp(255px, 46vw, 390px);
+  }
+
+  .exhibit-plaque,
+  .finale-panel {
+    padding: 12px 15px 9px;
+  }
+
+  .exhibit-plaque::before,
+  .finale-panel::before {
+    inset: 4px;
+  }
+
+  .exhibit-plaque__meta {
+    gap: 5px 8px;
+    font-size: 0.43rem;
+  }
+
+  .exhibit-plaque__caption {
+    margin: 6px 0;
+    font-size: clamp(1.08rem, 3.4vw, 1.32rem);
+    line-height: 1.02;
+  }
+
+  .exhibit-plaque__legend {
+    display: none;
+  }
+
+  .exhibit-plaque__actions {
+    padding-top: 6px;
+  }
+
+  .plaque-nav,
+  .plaque-view {
+    min-height: 38px;
+    font-size: 0.46rem;
+  }
+
+  .plaque-view {
+    padding: 6px 10px;
+  }
+
+  .finale-panel__heading .eyebrow {
+    font-size: 0.42rem;
+  }
+
+  .finale-panel h2 {
+    font-size: 1.55rem;
+  }
+
+  .finale-panel__intro {
+    display: none;
+  }
+
+  .wish-controls {
+    margin-top: 7px;
+  }
+
+  .mic-button,
+  .hold-button {
+    min-height: 38px;
+    padding: 6px 8px;
+    font-size: 0.47rem;
+  }
+
+  .wish-status {
+    min-height: 1.35em;
+    margin-top: 5px;
+    font-size: 0.49rem;
+  }
+
+  .finale-panel__footer {
+    padding-top: 5px;
+  }
+
+  .text-back {
+    min-height: 30px;
+  }
+
+  .finale-panel__footer .hold-help {
+    display: none;
+  }
+
+  .finale-decor {
+    opacity: 0.72;
+  }
+}
+
+/* Comfortable touch targets for fingers, regardless of visual breakpoint. */
+@media (pointer: coarse) {
+  .sound-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .lightbox__close,
+  .reveal-close {
+    width: 44px;
+    height: 44px;
+  }
+
+  .plaque-nav,
+  .plaque-view,
+  .text-back,
+  .mic-button,
+  .hold-button,
+  .reveal-button {
+    min-height: 44px;
+  }
+
+  .video-control {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .video-seek {
+    height: 32px;
+  }
+
+  .lightbox__video-controls {
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .reveal-transcript summary {
+    padding: 10px 0;
+  }
+
+  .reveal-credit,
+  .fallback-credit {
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  .intro__footer-love {
+    min-height: 32px;
+  }
+
+  .hold-button {
+    -webkit-touch-callout: none;
   }
 }

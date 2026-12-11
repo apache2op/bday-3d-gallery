@@ -263,6 +263,7 @@ export function GalleryExperience({ audio }: GalleryExperienceProps) {
         key={sceneKey}
         activeIndex={activeIndex}
         candlesOut={candlesOut}
+        paused={lightboxIndex !== null || showReveal}
         onOpenMemory={openMemory}
       />
 

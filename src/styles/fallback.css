@@ -1002,6 +1002,26 @@
   text-transform: uppercase;
 }
 
+.fallback-credit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  margin-top: 2px;
+  padding: 4px 8px;
+  color: #654850;
+  font-size: 0.61rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.fallback-credit:hover {
+  color: #3f272e;
+}
+
 /* ──────────────────────────────────────────────────────────────────────────
    Responsive 2D edition
    ────────────────────────────────────────────────────────────────────────── */

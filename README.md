@@ -1,5 +1,8 @@
 # The Museum of Us - a 3D birthday museum
 
+Copyright (c) 2026 **Ayush Das** - <https://github.com/apache2op>  
+All rights reserved. See [`LICENSE`](LICENSE).
+
 A single-page, mobile-first birthday experience: a warm 3D gallery of 20 framed
 memories, a pink birthday cake with 20 candles, a microphone-friendly wish, and a
 final letter plus personal video message.
@@ -224,9 +227,15 @@ Recommended:
 
 ## Performance choices
 
-- Canvas device pixel ratio is capped at 2.
+- Canvas device pixel ratio is capped at 2 on desktop and 1.6 on phones/coarse
+  pointers. A performant phone therefore gets a lighter backbuffer without giving
+  up visual sharpness.
+- The 3D render loop is paused while the lightbox or full-screen final reveal is
+  open, saving battery when a DOM layer covers the canvas.
 - Exhibit textures are lazy-loaded only for the current exhibit and its immediate
   neighbors. Videos are never preloaded; only their poster images are.
+- Touch screen controls meet a 44px minimum hit area, and animations/motion adapt
+  to the OS reduced-motion setting.
 - Video files are created/loaded only when she presses play inside the lightbox.
   The personal message is only mounted in the final reveal.
 - All 20 frames reuse one set of box/plane geometries and shared walnut, brass,
@@ -329,6 +338,8 @@ src/
 ```
 
 `public/assets/README.md` documents every media file and its recommended format.
+`LICENSE` contains the copyright notice for Ayush Das. The public folder also
+includes the pink Apple touch icon, favicon, and robots policy.
 
 ---
 
@@ -347,5 +358,20 @@ src/
   media/fetch. Use `npm run preview` or a static host.
 - Both `?view=2d` and `prefers-reduced-motion` are intended escape hatches and are
   fully usable without WebGL.
+
+## Copyright
+
+Copyright (c) 2026 **Ayush Das**. All rights reserved.
+
+- GitHub: <https://github.com/apache2op>
+- License: [`LICENSE`](LICENSE)
+
+The source code, original design, original copy, 3D compositions and generated
+media in this repository may not be copied, redistributed or reused without
+written permission. Third-party dependencies, fonts and the CC0 placeholder video
+remain under their own licenses. The visible site credit links back to the author's
+GitHub profile.
+
+---
 
 Made with a lot of pink and more love than a static site should contain.

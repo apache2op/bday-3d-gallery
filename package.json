@@ -3,6 +3,16 @@
   "private": true,
   "version": "1.0.0",
   "description": "A little 3D memory museum for her twentieth birthday.",
+  "author": "Ayush Das (https://github.com/apache2op)",
+  "license": "UNLICENSED",
+  "homepage": "https://github.com/apache2op/bday-3d-gallery",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apache2op/bday-3d-gallery.git"
+  },
+  "bugs": {
+    "url": "https://github.com/apache2op/bday-3d-gallery/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=20.19"
